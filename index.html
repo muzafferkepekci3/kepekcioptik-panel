@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Kepekçi Optik — SGK Bilgilendirme Paneli</title>
+<style>
+  :root{
+    --brand:#0B6EBD;        /* ana mavi */
+    --brand-2:#084B8A;      /* koyu mavi */
+    --bg:#f4f7fb;
+    --text:#1f2937;
+    --muted:#6b7280;
+    --card:#ffffff;
+    --line:#e5e7eb;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    background:var(--bg); color:var(--text);
+  }
+  header{
+    background:linear-gradient(90deg,var(--brand),var(--brand-2));
+    color:#fff; padding:14px 18px; position:sticky; top:0; z-index:10;
+    box-shadow:0 8px 24px rgba(11,110,189,.18);
+  }
+  header h1{font-size:18px; margin:0}
+  .wrap{max-width:1040px; margin:20px auto; padding:0 16px}
+  .grid{display:grid; grid-template-columns: 1.15fr .85fr; gap:18px}
+  .card{
+    background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px;
+    box-shadow:0 12px 24px rgba(2,22,56,.05);
+  }
+  .card h2{font-size:16px; margin:0 0 6px 0}
+  label{display:block; font-size:13px; color:var(--muted); margin:10px 0 6px}
+  input[type=text], input[type=number], select, textarea{
+    width:100%; padding:10px 12px; border:1px solid var(--line); border-radius:10px; background:#fff; font-size:14px;
+    outline:none; transition: border .15s ease, box-shadow .15s ease;
+  }
+  input:focus, select:focus, textarea:focus{
+    border-color:var(--brand);
+    box-shadow:0 0 0 4px rgba(11,110,189,.12);
+  }
+  .row{display:flex; gap:10px; align-items:center}
+  .row > *{flex:1}
+  .btn{
+    appearance:none; border:0; padding:10px 14px; border-radius:10px; cursor:pointer; font-weight:600; letter-spacing:.2px;
+    background:var(--brand); color:#fff; box-shadow:0 8px 18px rgba(11,110,189,.25);
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn.secondary{background:#eef2f7; color:#0b2746; box-shadow:none; border:1px solid var(--line)}
+  .btn.ghost{background:transparent; color:var(--brand); border:1px dashed var(--brand)}
+  .note{font-size:12px; color:var(--muted)}
+  .pill{padding:6px 10px; background:#eef6ff; color:#034E96; border:1px solid #d3e9ff; border-radius:999px; font-size:12px; display:inline-block}
+  .divider{height:1px; background:var(--line); margin:12px 0}
+  .receipt{
+    border:1px dashed #cfe5ff; background:#fbfdff; border-radius:12px; padding:14px;
+  }
+  .kv{display:flex; justify-content:space-between; gap:12px; padding:6px 0; border-bottom:1px dashed #e9eef6}
+  .kv:last-child{border-bottom:0}
+  .right{text-align:right}
+  .money{font-variant-numeric: tabular-nums;}
+  footer{margin:18px auto; text-align:center; color:var(--muted); font-size:13px}
+  /* presets */
+  .presets{display:flex; gap:8px; flex-wrap:wrap}
+  .preset{padding:8px 10px; border:1px solid var(--line); border-radius:10px; cursor:pointer; background:#fff}
+  .preset:hover{border-color:var(--brand)}
+  input[disabled]{background:#f1f5f9;color:#334155;border-color:#e2e8f0;cursor:not-allowed}
+  /* print */
+  @media print{
+    header, .noprint{display:none}
+    body{background:white}
+    .wrap{max-width:720px}
+    .card{box-shadow:none; border-color:#dfe3e8}
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Kepekçi Optik — SGK Bilgilendirme Paneli</h1>
+</header>
+
+<div class="wrap">
+  <div class="grid">
+    <!-- Left: Form -->
+    <section class="card">
+      <h2>Hasta & Reçete Bilgisi</h2>
+      <label>Hasta Adı</label>
+      <input id="patient" type="text" placeholder="Ad Soyad">
+
+      <div class="row">
+        <div>
+          <label>Cam Türü</label>
+          <select id="lensType">
+            <option value="single">Tek Odak (Single Vision)</option>
+            <option value="progressive">Progresif</option>
+            <option value="photocromic">Fotokromik</option>
+            <option value="bluecut">BlueCut / AR</option>
+          </select>
+        </div>
+        <div>
+          <label>Adet</label>
+          <input id="qty" type="number" min="1" value="1">
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label>Çerçeve Fiyatı (Sabit)</label>
+          <input id="frame" value="650" readonly disabledtype="number" min="0" value="400">
+        </div>
+        <div>
+          <label>Cam Taban Fiyatı (Sabit)</label>
+          <input id="lens" value="400" readonly disabledtype="number" min="0" value="350">
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label>SGK Ödemesi (Sabit) (TL)</label>
+          <input id="sgk" value="150" readonly disabledtype="number" min="0" value="700">
+        </div>
+        <div>
+          <label>Mağaza İndirimi (TL)</label>
+          <input id="discount" type="number" min="0" value="0">
+        </div>
+      </div>
+
+      <label>Reçete Notu / SPH-CYL (opsiyonel)</label>
+      <textarea id="rx" rows="2" placeholder="Ör: OD -1.25 / OS -1.00; doktor notu..."></textarea>
+
+      <div class="divider"></div>
+      <div class="row noprint">
+        <button class="btn" onclick="hesapla()">Hesapla</button>
+        <button class="btn secondary" onclick="window.print()">Yazdır / PDF</button>
+        <button class="btn ghost" onclick="temizle()">Temizle</button>
+      </div>
+
+      <div class="noprint" style="margin-top:10px">
+        <div class="note" style="margin-bottom:6px">Hızlı Hasta Ödemesi Hedefi:</div>
+        <div class="presets">
+          <div class="preset" onclick="presetHasta(800)">₺800</div>
+          <div class="preset" onclick="presetHasta(1000)">₺1000</div>
+          <div class="preset" onclick="presetHasta(1200)">₺1200</div>
+          <div class="preset" onclick="presetHasta(null)">Sıfırla</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right: Receipt -->
+    <aside class="card">
+      <h2>Bilgilendirme Fişi <span class="pill">Tahmini</span></h2>
+      <div class="receipt" id="receipt">
+        <div class="kv"><div>Fiş No</div><div class="right" id="rId">—</div></div>
+        <div class="kv"><div>Hasta</div><div class="right" id="rPatient">—</div></div>
+        <div class="kv"><div>Cam Türü</div><div class="right" id="rLens">—</div></div>
+        <div class="kv"><div>Adet</div><div class="right" id="rQty">—</div></div>
+        <div class="kv"><div>Çerçeve</div><div class="right" id="rFrame" class="money">—</div></div>
+        <div class="kv"><div>Cam (taban)</div><div class="right" id="rLensBase" class="money">—</div></div>
+        <div class="kv"><div>Alt Toplam</div><div class="right" id="rSub" class="money">—</div></div>
+        <div class="kv"><div>SGK Ödemesi</div><div class="right" id="rSgk" class="money">—</div></div>
+        <div class="kv"><div>Mağaza İndirimi</div><div class="right" id="rDisc" class="money">—</div></div>
+        <div class="kv"><strong>Hasta Ödeme</strong><div class="right money" id="rPay"><strong>—</strong></div></div>
+        <div class="kv"><div>Not</div><div class="right" id="rNote">—</div></div>
+        <div class="divider"></div>
+        <div class="note">
+          
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <footer>
+    <div><strong>Kepekçi Optik</strong> — Yeni Hastane Yolu üzeri – Kepekçi Optik – 0 (506) 905 55 70</div>
+    <div>© 2025 Kepekçi Optik</div>
+    <div><strong>Kepekçi Optik | Gözünüz bizde olsun</strong></div>
+  </footer>
+</div>
+
+<script>
+  function formatTL(n){
+    try{
+      return new Intl.NumberFormat('tr-TR', {style:'currency', currency:'TRY', maximumFractionDigits:0}).format(n);
+    }catch(e){
+      return (Math.round(n) + ' TL');
+    }
+  }
+  function lensName(val){
+    switch(val){
+      case 'progressive': return 'Progresif';
+      case 'photocromic': return 'Fotokromik';
+      case 'bluecut': return 'BlueCut / AR';
+      default: return 'Tek Odak (Single Vision)';
+    }
+  }
+  function hesapla(){
+    const patient = document.getElementById('patient').value.trim() || '—';
+    const lensType = document.getElementById('lensType').value;
+    const qty = Math.max(1, Number(document.getElementById('qty').value||1));
+    const frame=650; const lens=400; const sgk=150;
+    const disc = Math.max(0, Number(document.getElementById('discount').value||0));
+    const rx = document.getElementById('rx').value.trim();
+
+    // Alt toplam (adet dahil)
+    const sub = (frame + lens) * qty;
+    // SGK katkı üst sınırı alt toplamı aşamaz
+    const sgkUsed = Math.min(sgk, sub);
+    // Net toplam
+    const net = Math.max(0, sub - disc);
+    // Hasta ödeme
+    const pay = Math.max(0, sub - sgkUsed - disc);
+
+    // Fiş no
+    const id = 'K-' + Date.now().toString().slice(-8);
+
+    // render
+    document.getElementById('rId').textContent = id;
+    document.getElementById('rPatient').textContent = patient;
+    document.getElementById('rLens').textContent = lensName(lensType);
+    document.getElementById('rQty').textContent = qty;
+    document.getElementById('rFrame').textContent = formatTL(frame);
+    document.getElementById('rLensBase').textContent = formatTL(lens);
+    document.getElementById('rSub').textContent = formatTL(sub);
+    document.getElementById('rSgk').textContent = formatTL(sgkUsed);
+    document.getElementById('rDisc').textContent = formatTL(disc);
+    document.getElementById('rPay').textContent = formatTL(pay);
+    document.getElementById('rNote').textContent = rx || '—';
+  }
+  function temizle(){
+    ['patient','rx'].forEach(id=> document.getElementById(id).value='');
+    ['frame','lens','discount'].forEach(id=> document.getElementById(id).value=0);
+    document.getElementById('sgk').value=700;
+    document.getElementById('qty').value=1;
+    document.getElementById('lensType').value='single';
+    // temiz fiş
+    ['rId','rPatient','rLens','rQty','rFrame','rLensBase','rSub','rSgk','rDisc','rPay','rNote'].forEach(id=> document.getElementById(id).textContent='—');
+  }
+  function presetHasta(target){
+    if(target===null){ document.getElementById('discount').value = 0; return; }
+    const qty = Math.max(1, Number(document.getElementById('qty').value||1));
+    const frame=650; const lens=400; const sgk=150;
+    const sub = (frame + lens) * qty;
+    // hedef hasta ödemesi = target  => indirim = sub - sgk - target
+    let ind = sub - sgk - target;
+    if(ind < 0) ind = 0;
+    document.getElementById('discount').value = Math.round(ind);
+  }
+</script>
+</body>
+</html>
